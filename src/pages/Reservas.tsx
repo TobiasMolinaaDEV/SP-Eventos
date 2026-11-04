@@ -1,3 +1,4 @@
+import SelectorProducto from "@/components/SelectorProducto";
 import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Plus, Search } from "lucide-react";
@@ -836,26 +837,14 @@ const generarRemito = async (reserva: any) => {
                         key={i}
                         className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center"
                       >
-                        <select
+                        <SelectorProducto
                           value={item.producto_id}
-                          onChange={(e) =>
-                            actualizarProductoReserva(
-                              i,
-                              "producto_id",
-                              e.target.value
-                            )
-                          }
-                          className="md:col-span-5 w-full border rounded-md p-2 text-sm"
-                        >
-                          <option value="">Seleccionar producto</option>
-
-                          {productosDisponibles.map((p) => (
-                            <option key={p.id} value={p.id}>
-                              {p.nombre} · Disp: {p.disponibles} ·{" "}
-                              {formatoMoneda(Number(p.precio_unitario))}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={(value) => actualizarProductoReserva(i, "producto_id", value)}
+                          productos={productosDisponibles}
+                          formatoMoneda={formatoMoneda}
+                          mostrarDisponibilidad
+                          className="md:col-span-5"
+                        />
 
                         <Input
                           className="md:col-span-2"

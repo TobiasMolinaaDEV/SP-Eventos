@@ -6,7 +6,6 @@ import {
   RotateCcw,
   CalendarCheck,
   DollarSign,
-  Package,
   Clock,
   CheckCircle2,
   Wallet,
@@ -26,7 +25,6 @@ type DashboardData = {
   saldo_pendiente: number;
   entregas_hoy: any[];
   retiros_hoy: any[];
-  productos_criticos: any[];
   proximos_eventos: any[];
 };
 
@@ -63,7 +61,6 @@ export default function Dashboard() {
     saldo_pendiente: 0,
     entregas_hoy: [],
     retiros_hoy: [],
-    productos_criticos: [],
     proximos_eventos: [],
   });
 
@@ -141,27 +138,6 @@ export default function Dashboard() {
           />
         </div>
 
-        {data.productos_criticos.length > 0 && (
-          <div className="space-y-2">
-            <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">
-              Alertas
-            </h2>
-
-            <div className="space-y-2">
-              {data.productos_criticos.map((p, i) => (
-                <div
-                  key={i}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${statusStyles.danger}`}
-                >
-                  <Package className="h-4 w-4 shrink-0" />
-                  <span className="text-sm font-medium">
-                    Stock bajo: {p.nombre} quedan {p.disponibles}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-card rounded-xl border shadow-sm">

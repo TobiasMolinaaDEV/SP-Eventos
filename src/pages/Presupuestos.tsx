@@ -1,3 +1,4 @@
+import SelectorProducto from "@/components/SelectorProducto";
 import { useEffect, useState } from "react";
 import { Layout } from "@/components/Layout";
 import { Plus, Search, FileText } from "lucide-react";
@@ -739,30 +740,13 @@ const convertirEnReserva = async () => {
                       key={i}
                       className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center"
                     >
-                      <select
-                        value={item.producto_id}
-                        onChange={(e) =>
-                          actualizarProducto(
-                            i,
-                            "producto_id",
-                            e.target.value
-                          )
-                        }
-                        className="md:col-span-5 w-full border rounded-md p-2 text-sm"
-                      >
-                        <option value="">
-                          Seleccionar producto
-                        </option>
-
-                        {productos.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.nombre} ·{" "}
-                            {formatoMoneda(
-                              Number(p.precio_unitario)
-                            )}
-                          </option>
-                        ))}
-                      </select>
+                      <SelectorProducto
+                          value={item.producto_id}
+                          onChange={(value) => actualizarProducto(i, "producto_id", value)}
+                          productos={productos}
+                          formatoMoneda={formatoMoneda}
+                          className="md:col-span-5"
+                        />
 
                       <Input
                         className="md:col-span-2"
